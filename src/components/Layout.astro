@@ -3,7 +3,6 @@ interface Props {
   title: string;
 }
 const { title } = Astro.props;
-import Navbar from "./Navbar.astro";
 import Footer from "./Footer.astro";
 ---
 
@@ -31,9 +30,6 @@ import Footer from "./Footer.astro";
     <title>Fernando Urzúa {"| " + title}</title>
   </head>
   <body class="scroll-smooth overflowX-hidden bg-[#0E141B] text-[#94A3B8]">
-    <header class="relative">
-      <Navbar />
-    </header>
     <slot />
     <Footer />
   </body>

@@ -1,22 +1,22 @@
 [
-    {
-        "title":"HTML, CSS, Javascript",
-        "body":"Los pilares del desarrollo web. Responsables de la estructura, el estilo y la interactividad y dinamismo de cada sitio web. Juntos, permiten la creación de experiencias online envolventes y funcionales.",
-        "img":"/html-css-js.png",
-        "alt":"html, css, javascript",
-        "title2":"Frameworks de Frontend",
-        "body2":"Para construir aplicaciones web más complejas muchas veces es necesario utilizar un framework de desarrollo. Personalmente manejo react por su popularidad, svelte por su rendimiento y comodidad de desarrollo  y astro para desarrollo de sitios estaticos",
-        "img2":"/frontend-frameworks.png",
-        "alt2":"react, astro, svelte"
-    },
-    {
-        "title":"Backend",
-        "body":"El backend es el motor oculto de la web. Es la lógica que alimenta la funcionalidad y los datos detrás de cada acción en línea. Maneja la seguridad y la comunicación con las bases de datos, asegurando que las aplicaciones funcionen sin problemas. Para esto utilizo nodejs como entorno de desarrollo y express como framework, aunque ultimamente he estado probando el lenguaje go, el cual permite desarrollar backend con la misma libreria estandar.",
-        "img":"/fraworksback.png",
-        "alt":"node, express, golang",
-        "title2":"Herramientas",
-        "body2":"Más allá de lenguajes de programación y frameworks están las herramientas que facilitan el proceso de desarrollo, el trabajo en equipo, el almacenamiento de datos o el testeo de funcionalidades. Para control de versiones utilizo git con github, testeo de Apis postman o thunderclient, base de datos sql postgreSQL y base de datos no sql MongoDB entre otras herramientas utiles.",
-        "img2":"/tools.png",
-        "alt2":"Herramientas para desarrollo"
-    }
+  {
+    "title": "HTML, CSS, Javascript",
+    "body": "La base de mi stack para el desarrollo de interfaces. Priorizo desarrollar sistemas enfocados en una gran experiencia de usuario.",
+    "img": "/html-css-js.png",
+    "alt": "html, css, javascript",
+    "title2": "Frameworks de Frontend",
+    "body2": "Desarrollo con React y NextJs por su ecosistema, Svelte por su rendimiento y simplicidad, y Astro para construir sitios rápidos optimizados para SEO.",
+    "img2": "/frontend-frameworks.png",
+    "alt2": "react, astro, svelte"
+  },
+  {
+    "title": "Backend",
+    "body": "Construyo APIs sólidas utilizando Node, y desarrollo servicios eficientes y herramientas de alto rendimiento en Go.",
+    "img": "/fraworksback.png",
+    "alt": "node, express, golang",
+    "title2": "Herramientas",
+    "body2": "Manejo de GitHub para control de versiones. Diseño y optimización de bases de datos con PostgreSQL, utilizando Postman para el diseño y testeo de APIs.",
+    "img2": "/tools.png",
+    "alt2": "Herramientas para desarrollo"
+  }
 ]

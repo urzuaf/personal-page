@@ -21,39 +21,41 @@ posts.forEach((post:any) => {
 trabajos = trabajos.sort((a,b)=> b.orden - a.orden)
 ---
 
-<section id="trabajos" class="pb-40 w-full ">
-  <div class="p-20 m-auto ">
-    <h2 class="text-3xl md:text-5xl font-semibold text-center pt-10 text-white">
+<section id="trabajos" class="pb-20 w-full ">
+  <div class="px-20 py-10 m-auto">
+    <h2 class="text-3xl md:text-5xl font-semibold text-center text-white">
       Proyectos
     </h2>
   </div>
   <div
-    class="p-4 flex flex-col justify-center gap-16 items-center flex-wrap mx-auto relative"
+    class="p-4 flex flex-col justify-center items-center flex-wrap mx-auto relative"
   >
     {
       trabajos.map((trabajo, index) => {
         return (
           <div
-            class={`max-w-lg rounded-lg shadow-2xl bg-gray-800 shadow-black/50 `}
+            class={`mx-4 lg:mx-auto w-fit hidden-card flex gap-8 md:gap-20 m-auto px-8 md:px-20 py-8 justify-center items-center mb-14 flex-col ${
+              index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+            } text-center md:text-left rounded-lg shadow-2xl bg-gray-900 shadow-black/50`}
           >
-            <a href={trabajo.insidelink}>
+            <a href={trabajo.insidelink} class="w-full md:w-96 flex justify-center">
               <img
-                class="rounded-t-lg"
+                class="rounded-lg shadow-lg w-full"
                 src={trabajo.imagen}
                 alt={trabajo.title}
               />
             </a>
-            <div class="p-5">
+            <div class="flex flex-col gap-4">
               <a href={trabajo.insidelink}>
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-white">
+                <h5 class="text-2xl font-bold tracking-tight text-white">
                   {trabajo.title}
                 </h5>
               </a>
-              <p class="mb-3 text-sm ">herramientas: {trabajo.herramientas}</p>
-              <p class="mb-3 font-normal ">{trabajo.descripcion}.</p>
+              <p class="text-sm">herramientas: {trabajo.herramientas}</p>
+              <p class="font-normal text-left max-w-[50ch]">{trabajo.descripcion}.</p>
               <a
                 href={trabajo.insidelink}
-                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-b rounded-lg bg-[#2563EB] "
+                class="inline-flex items-center px-4 py-2 text-sm font-medium text-center text-white bg-[#2563EB] rounded-lg w-fit transition-colors hover:bg-blue-700"
               >
                 Saber más
                 <svg
@@ -79,6 +81,18 @@ trabajos = trabajos.sort((a,b)=> b.orden - a.orden)
     }
   </div>
 </section>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  });
+  const cards = document.querySelectorAll(".hidden-card");
+  cards.forEach((card) => observer.observe(card));
+</script>
+
 <style>
   .btn {
     position: relative;
@@ -94,5 +108,24 @@ trabajos = trabajos.sort((a,b)=> b.orden - a.orden)
   }
   p {
     max-width: 50ch;
+  }
+
+  .hidden-card {
+    opacity: 0;
+    transition: all 0.5s ease-out;
+    filter: blur(2px);
+    transform: translateY(30px);
+  }
+
+  .hidden-card.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion) {
+    .hidden-card {
+      transition: none;
+    }
   }
 </style>
