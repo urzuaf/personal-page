@@ -1,0 +1,91 @@
+---
+import {
+  DEFAULT_LANG,
+  getAlternateUrl,
+  getLocalizedPath,
+  getTranslations,
+  type Lang,
+} from "../i18n";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getTranslations(lang);
+const pathname = Astro.url.pathname;
+
+const homeHref = getLocalizedPath("/", lang);
+const esHref = getAlternateUrl(pathname, "es");
+const enHref = getAlternateUrl(pathname, "en");
+
+const navItems = [
+  { label: t.nav.experience, href: getLocalizedPath("/#experience", lang) },
+  { label: t.nav.projects, href: getLocalizedPath("/#projects", lang) },
+  { label: t.nav.stack, href: getLocalizedPath("/#stack", lang) },
+];
+---
+
+<header
+  class="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0E141B]/80 backdrop-blur-md"
+>
+  <nav
+    aria-label="Primary"
+    class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+  >
+    <a
+      href={homeHref}
+      class="text-base font-semibold tracking-tight text-white transition-colors hover:text-[#3B82F6]"
+    >
+      Fernando Urzúa
+    </a>
+
+    <div class="flex items-center gap-6">
+      <ul class="hidden items-center gap-6 text-sm font-medium text-slate-300 sm:flex">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div
+        role="group"
+        aria-label={t.nav.languageLabel}
+        class="flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5 text-xs font-semibold"
+      >
+        <a
+          href={esHref}
+          hreflang="es"
+          aria-current={lang === "es" ? "page" : undefined}
+          class={`rounded-md px-2.5 py-1 transition-colors ${
+            lang === "es"
+              ? "bg-[#2563EB] text-white"
+              : "text-slate-400 hover:text-white"
+          }`}
+        >
+          ES
+        </a>
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={lang === "en" ? "page" : undefined}
+          class={`rounded-md px-2.5 py-1 transition-colors ${
+            lang === "en"
+              ? "bg-[#2563EB] text-white"
+              : "text-slate-400 hover:text-white"
+          }`}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

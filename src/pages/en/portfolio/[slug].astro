@@ -1,0 +1,33 @@
+---
+import ProjectDetail from "../../../components/ProjectDetail.astro";
+
+export async function getStaticPaths() {
+  const posts = await Astro.glob("../../../content/portfolio/en/*.md");
+
+  return posts.map((post) => ({
+    params: {
+      slug: post.frontmatter.slug,
+    },
+    props: {
+      post,
+    },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = post;
+const fm = post.frontmatter;
+---
+
+<ProjectDetail
+  lang="en"
+  title={fm.title}
+  category={fm.category}
+  summary={fm.summary}
+  stack={fm.stack}
+  repoUrl={fm.repoUrl}
+  demoUrl={fm.demoUrl}
+  image={fm.image}
+>
+  <Content />
+</ProjectDetail>

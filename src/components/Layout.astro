@@ -1,62 +1,80 @@
 ---
-interface Props {
-  title: string;
-}
-const { title } = Astro.props;
 import Footer from "./Footer.astro";
+import Navbar from "./Navbar.astro";
+import {
+  DEFAULT_LANG,
+  getAlternateUrl,
+  getTranslations,
+  type Lang,
+} from "../i18n";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG, title, description } = Astro.props;
+const t = getTranslations(lang);
+
+const pageTitle = title
+  ? `Fernando Urzúa | ${title}`
+  : `Fernando Urzúa | ${t.meta.defaultTitle}`;
+const pageDescription = description ?? t.meta.description;
+
+const siteBase = Astro.site ?? new URL("https://fernandourzua.com");
+const pathname = Astro.url.pathname;
+const canonicalUrl = new URL(pathname, siteBase).toString();
+const esAlternateUrl = new URL(getAlternateUrl(pathname, "es"), siteBase).toString();
+const enAlternateUrl = new URL(getAlternateUrl(pathname, "en"), siteBase).toString();
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/logo.ico" /> -->
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <meta name="description" content="Desarrollador y diseñador de aplicaciones y páginas web, enfocado en elevar la visibilidad online de pequeñas y medianas empresas, ubicación:Chile">
-    <meta name="keywords" content="HTML, CSS, JavaScript, Desarrollador web, Diseñador web, frontend, backend, desarrollador, paginas web, web page, web developer, web designer, Fernando Urzua, fernando urzua, Fernando Urzúa, chile, Chile">
-    <meta name="author" content="Fernando Urzua">
-    <title>Fernando Urzúa {"| " + title}</title>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="Fernando Urzúa" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="alternate" hreflang="es" href={esAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={esAlternateUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={t.meta.locale} />
   </head>
-  <body class="scroll-smooth overflowX-hidden bg-[#0E141B] text-[#94A3B8]">
-    <slot />
-    <Footer />
+  <body class="flex min-h-screen flex-col overflow-x-hidden bg-[#0E141B] text-[#94A3B8]">
+    <Navbar lang={lang} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
   </body>
-  <script>
-    
-  </script>
 </html>
 
-<style>
-
+<style is:global>
   * {
-    padding: 0px;
-    margin: 0px;
-    font-family: "Poppins", sans-seriff;
     box-sizing: border-box;
   }
-  @font-face {
-    font-display: swap;
-  }
-  .oposite {
-    color: #121212;
-    background-color: white;
-  }
-  html{
+
+  html {
+    font-family: "Poppins", sans-serif;
     scroll-behavior: smooth;
-  }
-  body{
-    overflow-x: hidden;
   }
 </style>

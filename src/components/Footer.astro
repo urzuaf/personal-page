@@ -1,30 +1,44 @@
 ---
-type link = {
-  name: string;
-  url: string;
-};
+import { DEFAULT_LANG, getTranslations, type Lang } from "../i18n";
 
-let navbar: link[] = [
-  {
-    name: "home",
-    url: "/",
-  },
-  {
-    name: "Proyectos",
-    url: "/#trabajos",
-  },
-];
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getTranslations(lang);
 ---
-<footer class=" text-center md:text-left">
 
-  <section class=" text-white mt-20 p-20 flex flex-col md:flex-row gap-8 md:gap-20 justify-around md:items-center">
+<footer class="border-t border-white/10 bg-[#0B1016] text-slate-400">
+  <div
+    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row"
+  >
+    <div class="text-center sm:text-left">
+      <p class="text-sm font-semibold text-white">Fernando Urzúa</p>
+      <p class="mt-1 text-xs text-slate-400">{t.footer.tagline}</p>
+    </div>
+
+    <div class="flex items-center gap-5 text-sm">
+      <a
+        href="https://github.com/urzuaf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-white"
+      >
+        GitHub
+      </a>
+      <a
+        href="https://www.linkedin.com/in/fernando-urzua"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-white"
+      >
+        LinkedIn
+      </a>
+    </div>
   </div>
-  
-</section>
-<div class="w-full mx-auto">
-<hr class="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
-  <span class=" block text-sm text-gray-500 text-center dark:text-gray-400 pb-8">© {new Date().getFullYear()}  All Rights Reserved.</span>
 
-</div>
-
+  <div class="border-t border-white/5 py-5 text-center text-xs text-slate-500">
+    © {new Date().getFullYear()} Fernando Urzúa. {t.footer.rights}
+  </div>
 </footer>
