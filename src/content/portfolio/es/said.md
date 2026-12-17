@@ -2,8 +2,8 @@
 slug: "said"
 title: "SAID — Linux Command Reference CLI"
 category: "CLI"
-featured: true
-order: 2
+featured: false
+order: 5
 summary: "Herramienta CLI compilada en un único binario sin dependencias que entrega documentación rápida, ejemplos prácticos y flags avanzados para comandos de Linux."
 stack: ["Go", "Bash", "Linux"]
 repoUrl: "https://github.com/urzuaf/said"

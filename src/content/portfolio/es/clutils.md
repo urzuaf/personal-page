@@ -3,7 +3,7 @@ slug: "clutils"
 title: "clutils — Chilean Domain Utilities"
 category: "Open Source Library"
 featured: true
-order: 4
+order: 1
 summary: "Librería multi-ecosistema sin dependencias para dominios chilenos (RUT, CLP/UF/UTM/IVA, husos horarios, telefonía SUBTEL y DPA INE) con fuente única de verdad y vectores de prueba compartidos."
 stack: ["Go", "TypeScript", "C# / .NET"]
 repoUrl: "https://github.com/urzuaf/clutils"

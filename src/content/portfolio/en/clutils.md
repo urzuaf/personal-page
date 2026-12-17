@@ -3,7 +3,7 @@ slug: "clutils"
 title: "clutils — Chilean Domain Utilities"
 category: "Open Source Library"
 featured: true
-order: 4
+order: 1
 summary: "Zero-dependency, multi-language library for Chilean domains (RUT, CLP/UF/UTM/VAT, timezones, SUBTEL telecom, and INE DPA) with a single source of truth and shared test vectors."
 stack: ["Go", "TypeScript", "C# / .NET"]
 repoUrl: "https://github.com/urzuaf/clutils"

@@ -3,7 +3,7 @@ slug: "pathdb"
 title: "PathDB Secondary Storage & Benchmark"
 category: "Storage Engine"
 featured: true
-order: 1
+order: 4
 summary: "Backend de almacenamiento en disco sobre RocksDB para PathDB (motor de grafos RPQ), validado mediante un benchmark de 5 motores hasta 170M de aristas y 27M de nodos (LDBC SNB SF10)."
 stack: ["Java", "RocksDB", "PostgreSQL", "Neo4j", "Python"]
 repoUrl: "https://github.com/dbgutalca/graph-storage"
